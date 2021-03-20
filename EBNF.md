@@ -59,7 +59,7 @@ key = { key symbol }-, { ".", key } ;
 value = [ { { value symbol }, { horizontal whitespace symbol } }, value symbol ] ;
 
 (* a raw value may not contain Grave accents, only escaped as "``" *)
-raw value = "`", { { raw value symbol }, "``" }, "`" ;
+raw value = "`", { { raw value symbol }, {"``"} }, "`" ;
 ```
 
 # extensions
