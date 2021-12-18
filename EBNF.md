@@ -43,7 +43,7 @@ cni = { statement } ;
 (* line breaks are matched by <optional comment> *)
 statement = optional comment
           | { horizontal whitespace symbol }, header, optional comment
-          | { horizontal whitespace symbol }, key, { whitespace symbol }, assignment symbol, { whitespace symbol }, value, optional comment
+          | { horizontal whitespace symbol }, key, { whitespace symbol }, assignment symbol, { whitespace symbol }, (simple value | raw value ), optional comment
           ;
 
 (* Also contains the line breaks. *)
@@ -53,8 +53,6 @@ header = "[", { whitespace symbol }, [ key ], { whitespace symbol }, "]" ;
 
 (* a key may not be empty, thus the exception with empty right hand side *)
 key = { key symbol }-, { ".", key } ;
-
-value = simple value | raw value ;
 
 (* a value may not end with whitespace *)
 simple value = [ { { value symbol }, { horizontal whitespace symbol } }, value symbol ] ;
