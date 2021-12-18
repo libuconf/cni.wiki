@@ -43,8 +43,7 @@ cni = { statement } ;
 (* line breaks are matched by <optional comment> *)
 statement = optional comment
           | { horizontal whitespace symbol }, header, optional comment
-          | { horizontal whitespace symbol }, key, { whitespace symbol },  assignment symbol, { whitespace symbol }, value, optional comment
-          | { horizontal whitespace symbol }, key, { whitespace symbol },  assignment symbol, { whitespace symbol }, raw value, optional comment
+          | { horizontal whitespace symbol }, key, { whitespace symbol }, assignment symbol, { whitespace symbol }, value, optional comment
           ;
 
 (* Also contains the line breaks. *)
@@ -55,8 +54,10 @@ header = "[", { whitespace symbol }, [ key ], { whitespace symbol }, "]" ;
 (* a key may not be empty, thus the exception with empty right hand side *)
 key = { key symbol }-, { ".", key } ;
 
+value = simple value | raw value ;
+
 (* a value may not end with whitespace *)
-value = [ { { value symbol }, { horizontal whitespace symbol } }, value symbol ] ;
+simple value = [ { { value symbol }, { horizontal whitespace symbol } }, value symbol ] ;
 
 (* a raw value may not contain Grave accents, only escaped as "``" *)
 raw value = "`", { { raw value symbol }, {"``"} }, "`" ;
@@ -73,5 +74,5 @@ start comment symbol = ";" ;
 
 ## ext `more-keys`
 ```ebnf
-key symbol = ?\p{Any}? - ( whitespace symbol | start comment symbol | assignment symbol | "[" | "]" | "`" ) ;
+key symbol = ?\p{Any}? - ( whitespace symbol | start comment symbol | assignment symbol | "[" | "]" | "`" | "." ) ;
 ```
