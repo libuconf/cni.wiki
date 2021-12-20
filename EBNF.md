@@ -19,7 +19,7 @@ vertical whitespace symbol = ?\p{Line_Break=BK|CR|LF|NL}? ;
 
 horizontal whitespace symbol = whitespace symbol - vertical whitespace symbol ;
 
-nonbreaking symbol = ?\p{Any}? - breaking symbol ;
+nonbreaking symbol = ?\p{Any}? - vertical whitespace symbol ;
 
 start comment symbol = "#" ;
 
